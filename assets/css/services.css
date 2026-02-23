@@ -1,0 +1,300 @@
+/* ============================================================
+   PROFINANCE-SECOND — SERVICES.CSS
+   Xidmətlərimiz page – Hero · Grid · Detail Cards · CTA
+   ============================================================ */
+
+
+/* ────────────────────────────────────────────────────────────
+   PAGE HERO (reuses .page-hero from about.css via general)
+   ──────────────────────────────────────────────────────────── */
+.page-hero {
+  padding: 160px 0 80px;
+  background: var(--bg-white);
+  position: relative;
+  overflow: hidden;
+}
+
+.page-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 70% 60% at 80% 20%, rgba(5, 150, 105, 0.06) 0%, transparent 70%),
+    radial-gradient(ellipse 50% 50% at 20% 80%, rgba(13, 148, 136, 0.04) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.page-hero .breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: var(--space-sm);
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+.page-hero .breadcrumb a {
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: color var(--transition);
+}
+
+.page-hero .breadcrumb a:hover { color: var(--accent); }
+.page-hero .breadcrumb-sep { color: var(--border-soft); }
+
+.page-hero h1 {
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 800;
+  color: var(--brand-primary);
+  letter-spacing: var(--heading-ls);
+  line-height: 1.1;
+  margin-bottom: var(--space-sm);
+}
+
+.page-hero h1 span { color: var(--accent); }
+
+.page-hero .page-hero-subtitle {
+  font-size: 1.125rem;
+  color: var(--text-body);
+  max-width: 580px;
+  line-height: 1.7;
+}
+
+
+/* ────────────────────────────────────────────────────────────
+   SERVICES FULL CARDS (Large format with detail)
+   ──────────────────────────────────────────────────────────── */
+.services-full-section {
+  padding: var(--section-py) 0;
+  background: var(--bg-soft);
+}
+
+.service-full-card {
+  background: var(--bg-white);
+  border-radius: var(--radius-lg);
+  padding: 40px 36px;
+  border: 1px solid var(--border-soft);
+  box-shadow: var(--shadow-card);
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+  transition: all var(--transition);
+  display: flex;
+  flex-direction: column;
+}
+
+.service-full-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-teal));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--transition);
+}
+
+.service-full-card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-hover);
+  border-color: rgba(5, 150, 105, 0.12);
+}
+
+.service-full-card:hover::before {
+  transform: scaleX(1);
+}
+
+.sfc-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: var(--radius-md);
+  background: rgba(5, 150, 105, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.75rem;
+  color: var(--accent);
+  margin-bottom: 24px;
+  flex-shrink: 0;
+  transition: all var(--transition);
+}
+
+.service-full-card:hover .sfc-icon {
+  background: var(--accent);
+  color: #fff;
+  transform: scale(1.05);
+}
+
+.sfc-title {
+  font-size: 1.1875rem;
+  font-weight: 700;
+  color: var(--brand-primary);
+  margin-bottom: 12px;
+  letter-spacing: -0.02em;
+}
+
+.sfc-description {
+  font-size: 0.9375rem;
+  color: var(--text-body);
+  line-height: 1.7;
+  margin-bottom: 24px;
+  flex: 1;
+}
+
+.sfc-features {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sfc-features li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.875rem;
+  color: var(--text-body);
+  line-height: 1.5;
+}
+
+.sfc-features li::before {
+  content: '\f26a';
+  font-family: 'bootstrap-icons';
+  font-size: 0.875rem;
+  color: var(--accent);
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.sfc-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--accent);
+  text-decoration: none;
+  transition: gap var(--transition);
+  margin-top: auto;
+}
+
+.sfc-link:hover {
+  gap: 10px;
+}
+
+.sfc-link i {
+  font-size: 0.8125rem;
+}
+
+
+/* ────────────────────────────────────────────────────────────
+   APPROACH / PROCESS STRIP
+   ──────────────────────────────────────────────────────────── */
+.approach-strip {
+  padding: 80px 0;
+  background: var(--bg-dark);
+  position: relative;
+  overflow: hidden;
+}
+
+[data-theme="dark"] .approach-strip {
+  background: #081510;
+}
+
+.approach-strip::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 60% 80% at 20% 50%, rgba(5, 150, 105, 0.3) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.approach-strip .section-label {
+  color: rgba(255, 255, 255, 0.55);
+  border-color: rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.approach-strip h2 {
+  color: #fff;
+  margin-bottom: 12px;
+}
+
+.approach-strip .sub-text {
+  color: rgba(255, 255, 255, 0.65);
+  margin-bottom: 0;
+}
+
+.approach-item {
+  text-align: center;
+  padding: 32px 16px;
+}
+
+.approach-num {
+  font-size: 3rem;
+  font-weight: 800;
+  color: var(--accent);
+  letter-spacing: -0.05em;
+  line-height: 1;
+  margin-bottom: 12px;
+}
+
+.approach-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #fff;
+  margin-bottom: 8px;
+}
+
+.approach-desc {
+  font-size: 0.875rem;
+  color: rgba(255, 255, 255, 0.6);
+  line-height: 1.6;
+  margin: 0;
+}
+
+.approach-divider {
+  width: 1px;
+  background: rgba(255, 255, 255, 0.08);
+  align-self: stretch;
+  margin: 20px 0;
+}
+
+
+/* ────────────────────────────────────────────────────────────
+   SERVICES CTA
+   ──────────────────────────────────────────────────────────── */
+.services-cta {
+  padding: 80px 0;
+  background: var(--bg-white);
+  text-align: center;
+  border-top: 1px solid var(--border-soft);
+}
+
+.services-cta h2 {
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-weight: 800;
+  color: var(--brand-primary);
+  letter-spacing: var(--heading-ls);
+  margin-bottom: 16px;
+}
+
+.services-cta p {
+  color: var(--text-body);
+  font-size: 1.0625rem;
+  margin-bottom: 32px;
+  max-width: 520px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+
+/* ────────────────────────────────────────────────────────────
+   RESPONSIVE
+   ──────────────────────────────────────────────────────────── */
+@media (max-width: 767px) {
+  .service-full-card { padding: 28px 24px; }
+  .sfc-icon { width: 52px; height: 52px; font-size: 1.4rem; }
+}

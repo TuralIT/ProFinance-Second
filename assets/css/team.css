@@ -1,0 +1,190 @@
+/* ============================================================
+   PROFINANCE-SECOND — TEAM.CSS
+   Team Showcase: Cards · Photo Placeholders · Social Links
+   ============================================================ */
+
+.team-section {
+  padding: var(--section-py) 0;
+  background: var(--bg-soft);
+}
+
+.section-title {
+  font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+  font-weight: var(--heading-weight);
+  letter-spacing: var(--heading-ls);
+  line-height: var(--heading-lh);
+  color: var(--text-heading);
+}
+
+.section-subtitle {
+  font-size: 1.05rem;
+  color: var(--text-body);
+  max-width: 520px;
+  margin: 12px auto 0;
+  line-height: var(--body-lh);
+}
+
+/* Team Card */
+.team-card {
+  background: var(--bg-white);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  transition: all var(--transition);
+}
+
+.team-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-hover);
+  border-color: rgba(5, 150, 105, 0.15);
+}
+
+/* Photo Area */
+.team-photo {
+  position: relative;
+  height: 260px;
+  overflow: hidden;
+}
+
+.team-photo-placeholder {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #065f46 0%, #059669 50%, #10b981 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 4rem;
+  color: rgba(255, 255, 255, 0.3);
+}
+
+/* Social overlay */
+.team-social {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 12px;
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  background: linear-gradient(to top, rgba(0,0,0,0.5), transparent);
+  opacity: 0;
+  transform: translateY(8px);
+  transition: all var(--transition);
+}
+
+.team-card:hover .team-social {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.team-social a {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(8px);
+  color: #fff;
+  font-size: 0.875rem;
+  transition: all var(--transition);
+}
+
+.team-social a:hover {
+  background: var(--accent);
+  color: #fff;
+  transform: scale(1.1);
+}
+
+/* Team Info */
+.team-info {
+  padding: 20px 24px 24px;
+}
+
+.team-info h4 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-heading);
+  margin-bottom: 4px;
+}
+
+.team-role {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 10px;
+}
+
+.team-desc {
+  font-size: 0.875rem;
+  color: var(--text-body);
+  line-height: 1.5;
+  margin: 0;
+}
+
+
+/* ═══════════ TEAM CTA ═══════════ */
+.team-cta {
+  padding: 80px 0;
+  background: linear-gradient(135deg, var(--bg-dark) 0%, #14201b 100%);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.team-cta::before {
+  content: '';
+  position: absolute;
+  top: -150px;
+  right: -150px;
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(5,150,105,0.12) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.team-cta h2 {
+  font-size: clamp(1.5rem, 3vw, 2.2rem);
+  font-weight: 800;
+  color: #fff;
+  margin-bottom: 16px;
+  letter-spacing: -0.02em;
+}
+
+.team-cta p {
+  color: rgba(255,255,255,0.6);
+  max-width: 500px;
+  margin: 0 auto 32px;
+  line-height: 1.6;
+}
+
+
+/* ═══════════ DARK MODE ═══════════ */
+[data-theme="dark"] .team-card {
+  background: #14201b;
+  border-color: rgba(255, 255, 255, 0.06);
+}
+
+[data-theme="dark"] .team-card:hover {
+  border-color: rgba(5, 150, 105, 0.2);
+}
+
+[data-theme="dark"] .team-cta {
+  background: linear-gradient(135deg, #060d0a 0%, #0b1210 100%);
+}
+
+
+/* ═══════════ RESPONSIVE ═══════════ */
+@media (max-width: 767.98px) {
+  .team-photo {
+    height: 220px;
+  }
+
+  .team-info {
+    padding: 16px 20px 20px;
+  }
+}
